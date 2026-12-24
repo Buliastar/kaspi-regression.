@@ -1,0 +1,59 @@
+2026-12-24 18:36:41 UTC
+$ pytest --junitxml=results/junit.xml
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/claude/a4/kaspi-regression
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collecting ... collected 11 items
+
+tests/test_regression.py::test_tc01_schedule_total_equals_amount[TC-01] FAILED [  9%]
+tests/test_regression.py::test_tc01_schedule_total_equals_amount[TC-02] PASSED [ 18%]
+tests/test_regression.py::test_tc01_schedule_total_equals_amount[TC-03] FAILED [ 27%]
+tests/test_regression.py::test_tc06_24_months_only_inside_promotion[10 Dec 23:59 (outside)] PASSED [ 36%]
+tests/test_regression.py::test_tc06_24_months_only_inside_promotion[11 Dec 00:00 (first minute)] PASSED [ 45%]
+tests/test_regression.py::test_tc06_24_months_only_inside_promotion[31 Dec 23:59 (last minute)] PASSED [ 54%]
+tests/test_regression.py::test_tc06_24_months_only_inside_promotion[1 Jan 00:00 (outside)] PASSED [ 63%]
+tests/test_regression.py::test_tc08_redplus_limit_boundary[99999-accepted] PASSED [ 72%]
+tests/test_regression.py::test_tc08_redplus_limit_boundary[100000-accepted] PASSED [ 81%]
+tests/test_regression.py::test_tc08_redplus_limit_boundary[100001-rejected] PASSED [ 90%]
+tests/test_regression.py::test_tc12_retry_with_same_request_id_creates_one_payment PASSED [100%]
+
+=================================== FAILURES ===================================
+________________ test_tc01_schedule_total_equals_amount[TC-01] _________________
+
+synthetic_data = {'_note': 'Synthetic data only. No real names, phone numbers, IIN or card numbers.', 'schedules': [{'id': 'TC-01', 'am...ft': 1}, {'amount': 100000, 'accepted': True, 'left': 0}, {'amount': 100001, 'accepted': False, 'left': 100000}]}, ...}
+case_id = 'TC-01'
+
+    @pytest.mark.parametrize("case_id", ["TC-01", "TC-02", "TC-03"])
+    def test_tc01_schedule_total_equals_amount(synthetic_data, case_id):
+        case = next(c for c in synthetic_data["schedules"] if c["id"] == case_id)
+        schedule = build_schedule(case["amount"], case["term"])
+>       assert schedule.monthly == case["monthly"], f"{case_id}: wrong monthly payment"
+E       AssertionError: TC-01: wrong monthly payment
+E       assert 4166 == 4167
+E        +  where 4166 = Schedule(monthly=4166, last=4182, term=24).monthly
+
+tests/test_regression.py:15: AssertionError
+________________ test_tc01_schedule_total_equals_amount[TC-03] _________________
+
+synthetic_data = {'_note': 'Synthetic data only. No real names, phone numbers, IIN or card numbers.', 'schedules': [{'id': 'TC-01', 'am...ft': 1}, {'amount': 100000, 'accepted': True, 'left': 0}, {'amount': 100001, 'accepted': False, 'left': 100000}]}, ...}
+case_id = 'TC-03'
+
+    @pytest.mark.parametrize("case_id", ["TC-01", "TC-02", "TC-03"])
+    def test_tc01_schedule_total_equals_amount(synthetic_data, case_id):
+        case = next(c for c in synthetic_data["schedules"] if c["id"] == case_id)
+        schedule = build_schedule(case["amount"], case["term"])
+>       assert schedule.monthly == case["monthly"], f"{case_id}: wrong monthly payment"
+E       AssertionError: TC-03: wrong monthly payment
+E       assert 91666 == 91667
+E        +  where 91666 = Schedule(monthly=91666, last=91682, term=24).monthly
+
+tests/test_regression.py:15: AssertionError
+---- generated xml file: /home/claude/a4/kaspi-regression/results/junit.xml ----
+=========================== short test summary info ============================
+FAILED tests/test_regression.py::test_tc01_schedule_total_equals_amount[TC-01]
+FAILED tests/test_regression.py::test_tc01_schedule_total_equals_amount[TC-03]
+========================= 2 failed, 9 passed in 0.04s ==========================
