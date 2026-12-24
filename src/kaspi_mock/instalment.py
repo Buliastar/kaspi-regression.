@@ -39,7 +39,7 @@ class Schedule:
 
 def build_schedule(amount: int, term: int) -> Schedule:
     """REQ-01: monthly payment rounded up, last payment corrected (A1)."""
-    monthly = math.ceil(amount / term)
+    monthly = amount // term   # CONTROLLED FAILURE: rounding changed to floor
     last = amount - monthly * (term - 1)
     return Schedule(monthly=monthly, last=last, term=term)
 
