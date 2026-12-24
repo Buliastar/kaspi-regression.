@@ -1,0 +1,23 @@
+{
+  "_note": "Synthetic data only. No real names, phone numbers, IIN or card numbers.",
+  "schedules": [
+    {"id": "TC-01", "amount": 100000, "term": 24, "monthly": 4167, "last": 4159},
+    {"id": "TC-02", "amount": 480000, "term": 24, "monthly": 20000, "last": 20000},
+    {"id": "TC-03", "amount": 2200000, "term": 24, "monthly": 91667, "last": 91659}
+  ],
+  "promo_times": [
+    {"label": "10 Dec 23:59 (outside)", "time": "2026-12-10T23:59:00+05:00", "eligible": false},
+    {"label": "11 Dec 00:00 (first minute)", "time": "2026-12-11T00:00:00+05:00", "eligible": true},
+    {"label": "31 Dec 23:59 (last minute)", "time": "2026-12-31T23:59:00+05:00", "eligible": true},
+    {"label": "1 Jan 00:00 (outside)", "time": "2027-01-01T00:00:00+05:00", "eligible": false}
+  ],
+  "limit_boundaries": {
+    "new_client_limit": 100000,
+    "cases": [
+      {"amount": 99999, "accepted": true, "left": 1},
+      {"amount": 100000, "accepted": true, "left": 0},
+      {"amount": 100001, "accepted": false, "left": 100000}
+    ]
+  },
+  "order": {"amount": 100000, "request_id": "req-synthetic-0001"}
+}
