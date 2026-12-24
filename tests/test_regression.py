@@ -18,15 +18,21 @@ def test_tc01_schedule_total_equals_amount(synthetic_data, case_id):
 
 
 # TC-06 (+TC-05) | REQ-02 | R2 | unit, BVA on promotion dates
-def test_tc06_24_months_only_inside_promotion(synthetic_data):
-    for point in synthetic_data["promo_times"]:
-        order_time = datetime.fromisoformat(point["time"])
-        if point["eligible"]:
-            schedule = create_instalment(100_000, 24, order_time, limit=500_000)
-            assert schedule.term == 24, point["label"]
-        else:
-            with pytest.raises(InstalmentRejected, match="Promotion is not active"):
-                create_instalment(100_000, 24, order_time, limit=500_000)
+PROMO_POINTS = ["10 Dec 23:59 (outside)", "11 Dec 00:00 (first minute)",
+                "31 Dec 23:59 (last minute)", "1 Jan 00:00 (outside)"]
+
+
+@pytest.mark.parametrize("label", PROMO_POINTS)
+def test_tc06_24_months_only_inside_promotion(synthetic_data, label):
+    point = next(p for p in synthetic_data["promo_times"] if p["label"] == label)
+    req = synthetic_data["promo_request"]
+    order_time = datetime.fromisoformat(point["time"])
+    if point["eligible"]:
+        schedule = create_instalment(req["amount"], req["term"], order_time, req["limit"])
+        assert schedule.term == 24, f"{label}: 24 months must be offered"
+    else:
+        with pytest.raises(InstalmentRejected, match="Promotion is not active"):
+            create_instalment(req["amount"], req["term"], order_time, req["limit"])
 
 
 # TC-08 | REQ-03 | R3 | integration (limit service), BVA -1 / = / +1
