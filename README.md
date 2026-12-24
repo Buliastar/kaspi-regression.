@@ -37,3 +37,5 @@ pytest --junitxml=results/junit.xml
 | `tests/conftest.py` | Fixtures: data loader, fresh Red+ account, order service |
 | `tests/test_regression.py` | The four checks |
 | `.github/workflows/regression.yml` | GitHub Actions workflow |
+| `runs/` | Real local run logs: success, controlled failure, restored |
+| `docs/diagrams/` | Draw.io files: test pyramid, CI pipeline, failure triage |
